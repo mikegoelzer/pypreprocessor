@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(make clean:*)",
+      "Bash(make)",
+      "Bash(npx tsc:*)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(npx --yes @vscode/vsce package --no-dependencies)",
+      "Bash(ls -la *.swp .*.swp)",
+      "Bash(unzip -l pypreprocessor-0.0.4.vsix)",
+      "Bash(awk '{print $NF}')",
+      "Bash(mkdir -p /tmp/vsix-inspect)",
+      "Read(//tmp/**)",
+      "Bash(rm -rf *)",
+      "Bash(unzip -q /Users/mwg/code/pypreprocessor/pypreprocessor-0.0.4.vsix)",
+      "Bash(npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository)",
+      "Bash(node -e ':*)",
+      "Bash(npx vsce:*)",
+      "Bash(code --install-extension /Users/mwg/code/pypreprocessor/pypreprocessor-0.0.7.vsix --force)",
+      "Bash(code --install-extension /Users/mwg/code/pypreprocessor/pypreprocessor-0.0.8.vsix --force)",
+      "Bash(code --install-extension pypreprocessor-0.1.0.vsix --force)",
+      "Bash(cp src/pythonAstExtract.ts /tmp/fixed.ts)",
+      "Bash(node -e ' *)",
+      "Bash(make all *)",
+      "Bash(./scripts/psql.sh localhost *)",
+      "Bash(curl -s http://localhost:8000/api/cases_by_tax_regime)",
+      "Bash(curl -s http://localhost:8000/api/income_expense_ids)",
+      "Bash(curl -s http://localhost:8000/api/income_expense?case_id=1)",
+      "Bash(curl -s 'http://localhost:8000/api/income_expense?case_id=1')",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(curl -s http://localhost:8000/dashboard.js)"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "pypreprocessor",
+  "displayName": "PyPreprocessor",
+  "description": "Trace-macro expansion and registry sync for pyretire-style Python files",
+  "version": "0.1.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pypreprocessor.expandMacro",
+        "title": "PyPreprocessor: Expand Macro at Cursor"
+      },
+      {
+        "command": "pypreprocessor.expandAllMacros",
+        "title": "PyPreprocessor: Expand All Macros in File"
+      },
+      {
+        "command": "pypreprocessor.collapseMacro",
+        "title": "PyPreprocessor: Collapse Macro at Cursor"
+      },
+      {
+        "command": "pypreprocessor.collapseAllMacros",
+        "title": "PyPreprocessor: Collapse All Macros in File"
+      },
+      {
+        "command": "pypreprocessor.reloadRegistry",
+        "title": "PyPreprocessor: Reload Macro Registry"
+      },
+      {
+        "command": "pypreprocessor.showLog",
+        "title": "PyPreprocessor: Show Output Log"
+      }
+    ],
+    "configuration": {
+      "title": "PyPreprocessor",
+      "properties": {
+        "pypreprocessor.registryFileName": {
+          "type": "string",
+          "default": "trace_registry.py",
+          "description": "Name of the macro registry file to look for in the same directory as source files"
+        },
+        "pypreprocessor.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens actions above macro calls"
+        },
+        "pypreprocessor.regenerateCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Shell command to run after saving a Python source file. `${file}` is replaced with the saved file's absolute path. Leave empty to disable. Example: `.venv/bin/python -m pyretire.preprocessor.preprocessor ${file} --force`"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run test && npm run package",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "npm-run-all -p watch:esbuild watch:tsc",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "build:tests": "tsc -p tsconfig.test.json",
+    "test": "npm run build:tests && node out/test/registryParser.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "esbuild": "^0.21.0",
+    "eslint": "^9.0.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.4.0"
+  }
+}

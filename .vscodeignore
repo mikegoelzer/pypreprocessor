@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+.claude/**
+out/**
+node_modules/**
+src/**
+test-fixtures/**
+sample/**
+Makefile
+.gitignore
+.eslintrc.json
+esbuild.js
+tsconfig.json
+tsconfig.test.json
+**/*.map
